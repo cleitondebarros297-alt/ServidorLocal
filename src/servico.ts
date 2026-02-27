@@ -1,78 +1,68 @@
-
 interface ResponseType {
-    status: boolean,
-    message: string,
-    data: ServicoType | null,
+    sucesso: boolean,
+    mensage:string,
+    data: servicoType | null,
 }
 
-interface ServicoType {
+interface servicoType {
     nome: string,
-    precoHora: number
-    categoria: string
-    minimoDescontado: number
-    percentagemDesconto?: number
+    precoHora: number,
+    categoria: string,
+    minimodescontado: number,
+    percentagendescontado: number,
 }
 
-let catalogoServicos: ServicoType[] = []
-
-// adicionar um serviço novo
-export function adicionarServico(novoServico: ServicoType): ResponseType {
-    if (!novoServico.nome || novoServico.precoHora <= 0) {
-        return ({
-            status: false,
-            message: "Erro: Nome obrigatório e preço deve ser maior que zero.",
-            data: null,
-        });
-    }
-
-    for (let i = 0; i < catalogoServicos.length; i++) {
-        if (catalogoServicos[i]?.nome === novoServico.nome) {
-            return ({
-                status: false,
-                message: `Erro: O serviço '${novoServico.nome}' já existe.`,
-                data: null,
-            });
+export let catalogoDeServicos: servicoType[] = []
+//adicionar un serviço novo//
+export function adicionarservico(servico: servicoType ): ResponseType {
+    if (!servico.nome || servico.precoHora <= 0) {
+        return {
+            sucesso: false,
+            mensage: "nome invalido ou preço por hora deve ser maior que 0",
+            data: null
         }
     }
 
-    catalogoServicos.push(novoServico);
-
-    return ({
-        status: true,
-        message: "Sucesso: Serviço adicionado!",
-        data: novoServico,
-    });
+    for (let i = 0; i < catalogoDeServicos.length; i++) {
+        if (catalogoDeServicos[i]?.nome === servico.nome) {
+            return {
+                sucesso: false,
+                mensage: "serviço ja existe no catálogo",
+                data: null,
+            }
+        }
+    }
+    catalogoDeServicos.push(servico)
+    return {
+        sucesso: true,
+        mensage: "servico adicinado com sucesso",
+       data: servico,
+    }
 }
 
 // listar todos os serviços
-export function listarServicos(): ServicoType[] {
-    // TODO: implementar fetch de servicos
-
-    return catalogoServicos
+export function listarServicos(): servicoType[]{
+    //TODO: implementar fetch de servico
+    return catalogoDeServicos
 }
-
-// apagar um servico 
+// apagar um servico           
 export function apagarServico(nome: string): boolean {
-    // TODO: implementar delete de servico
+    //TODO: implimentar delete de servico
+    
+const novoCatalogoTemp: servicoType[] = []
 
-    const novoCatalogoTemp: ServicoType[] = []
-
-    for (let i = 0; i < catalogoServicos.length; i++) {
-        if (catalogoServicos[i]?.nome !== undefined && catalogoServicos[i]?.nome !== nome) {
-            novoCatalogoTemp.push(catalogoServicos[i]!)
+    for (let i = 0; i < catalogoDeServicos.length; i++) {
+        if (catalogoDeServicos[i]?.nome !== undefined && catalogoDeServicos[i]?.nome !== nome) {
+            novoCatalogoTemp.push( catalogoDeServicos[i]!)
         }
-    } // devolve um novo catalogo sem o servico que foi apagado
-
-    catalogoServicos = novoCatalogoTemp
-
-    return true
+    }// devolve um novo catalogo
+    catalogoDeServicos = novoCatalogoTemp
+     return true
 }
-
-// obter um servico pelo nome
-export function obterServico(nome: string): ServicoType | null {
-    for (let i = 0; i < catalogoServicos.length; i++) {
-        if (catalogoServicos[i]?.nome === nome) {
-            return catalogoServicos[i]!
+export function obterServico(nome: string):servicoType | null {
+    for (let i = 0; i< catalogoDeServicos.length; i++) {
+        if (catalogoDeServicos[i]?.nome === nome) {
+            return catalogoDeServicos[i!]!
         }
     }
     return null

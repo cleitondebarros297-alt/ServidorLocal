@@ -1,60 +1,66 @@
-import express, { type Request, type Response } from "express"
-import { adicionarServico, apagarServico, listarServicos, obterServico } from "./servico.js"
+import express, { type Request, type Response} from "express";
+import { adicionarservico, listarServicos ,apagarServico ,obterServico} from "./servico.js";
+import { seleccionarServicos } from "./orcamento.js";
 
-const app = express()
-app.use(express.json())
+const app = express(); 
+app.use(express.json ())
 
-app.get("/", (req: Request, res: Response) => {
-  res.send("Hello World!")
+app.get("/hello", (req: Request, res: Response)=> {
+    console.log("hello world");
+    res.send("hello wrold")
+});
+//rota para adicionar um serviço novo
+ app.post("/adicionar-servico", (req: Request, res: Response) => {
+   const servico = req.body
+
+console.log(servico)
+
+ const AddServicoResponse = adicionarservico(servico)
+ res.json(AddServicoResponse)
+ })
+
+
+//rota para listar todos os serviços
+app.get("/listar-servico", (req: Request, res: Response) => {
+const listServicoResponse = listarServicos()
+
+res.json(listServicoResponse)
 })
 
-// rota para adicionar um serviço novo
-app.post("/adicionar-servico", (req: Request, res: Response) => {
-  const novoServico = req.body
 
-  const addServicoResponse = adicionarServico(novoServico)
-
-  res.json(addServicoResponse)
-})
-
-// rota para listar todos os servicos
-app.get("/listar-servicos", (req: Request, res: Response) => {
-  const listServicoResponse = listarServicos()
-
-  res.json(listServicoResponse)
-})
-
-// rota para apagar um servico
+//rota para apagar umm servico
 app.delete("/apagar-servico", (req: Request, res: Response) => {
-  const { nome } = req.query
+    const { nome } = req.query
+   
+    if (nome) {
+        const apagarServicoResponse = apagarServico(nome as string)
 
-  if (nome) {
-    const apagarServicoResponse = apagarServico(nome as string)
-
-    res.json(apagarServicoResponse)
-  } else {
-    res.json({
-      message: "Nome do servico eh obrigatorio"
+        res.json(apagarServicoResponse)
+    }else {
+        res.json({
+            message:"Name do servico eh obrigatorio"
+        })
+    }
     })
-  }
-})
 
-// rota para obter servico pelo nome 
 app.get("/obter-servico", (req: Request, res: Response) => {
-  const { nome } = req.query
-
-  if (nome) {
-    const obterServicoResponse = obterServico(nome as string)
-
-    res.json(obterServicoResponse)
-  } else {
-    res.json({
-      message: "Nome do servico eh obrigatorio"
-    })
-  }
+    const {nome} = req.query
+    if (nome) {
+        const obterServicoResponse = obterServico(nome as string)
+res.json({
+    message: "Nome do servico eh obrigatorio"
+      })
+    }
 })
 
+// rota para selecionar servicos
+app.post("/selecionar-servico", (req: Request, res: Response) => {
+    const {nome} = req.body
+
+    const selecionarServicoResponse = seleccionarServicos(nome as string)
+    res.json(selecionarServicoResponse)
+})
 
 app.listen(8080, () => {
-  console.log("Server running on port 8080")
-})
+console.log("servidor running on port 8080");
+});

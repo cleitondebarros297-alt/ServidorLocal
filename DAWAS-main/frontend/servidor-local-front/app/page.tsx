@@ -1,3 +1,7 @@
-export default function Home() {
-  return <div>Hello World!</div>;
+import React from 'react';
+
+export function home() {
+  return (
+    <div></div>
+  );
 }

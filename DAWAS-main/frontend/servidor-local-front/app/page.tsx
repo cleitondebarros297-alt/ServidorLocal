@@ -1,6 +1,6 @@
 import React from 'react';
 
-export function home() {
+export default function home() {
   return (
     <div></div>
   );
